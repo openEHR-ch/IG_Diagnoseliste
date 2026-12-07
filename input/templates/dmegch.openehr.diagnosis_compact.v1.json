@@ -1,0 +1,1329 @@
+{
+  "templateId" : "dmegch.openehr.diagnosis_compact.v1",
+  "semVer" : "1.0.0",
+  "version" : "2.3",
+  "defaultLanguage" : "en",
+  "languages" : [ "de", "fr", "en" ],
+  "tree" : {
+    "id" : "problem_diagnosis",
+    "name" : "Problem/Diagnosis",
+    "localizedName" : "Problem/Diagnosis",
+    "rmType" : "COMPOSITION",
+    "nodeId" : "openEHR-EHR-COMPOSITION.report.v1",
+    "min" : 1,
+    "max" : 1,
+    "localizedNames" : {
+      "de" : "Problem/Diagnose",
+      "fr" : "Rapport",
+      "en" : "Problem/Diagnosis"
+    },
+    "localizedDescriptions" : {
+      "de" : "Ein Dokument zur Übermittlung von Informationen an andere, meist als Antwort auf eine Anfrage.",
+      "fr" : "Document destiné à communiquer des informations à des tiers, généralement en réponse à une demande émanant de tiers.",
+      "en" : "Document to communicate information to others, commonly in response to a request from another party."
+    },
+    "aqlPath" : "",
+    "children" : [ {
+      "id" : "context",
+      "rmType" : "EVENT_CONTEXT",
+      "nodeId" : "",
+      "min" : 1,
+      "max" : 1,
+      "aqlPath" : "/context",
+      "children" : [ {
+        "id" : "report_id",
+        "name" : "Report ID",
+        "localizedName" : "Report ID",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0002",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Bericht ID",
+          "fr" : "Identifiant du rapport",
+          "en" : "Report ID"
+        },
+        "localizedDescriptions" : {
+          "de" : "Identifizierungsmerkmal des Berichts.",
+          "fr" : "Informations d'identification relatives au rapport.",
+          "en" : "Identification information about the report."
+        },
+        "aqlPath" : "/context/other_context[at0001]/items[at0002]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "status",
+        "name" : "Status",
+        "localizedName" : "Status",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0005",
+        "min" : 0,
+        "max" : -1,
+        "localizedNames" : {
+          "de" : "Status",
+          "fr" : "Statut",
+          "en" : "Status"
+        },
+        "localizedDescriptions" : {
+          "de" : "Der Status des gesamten Berichts. Hinweis: Dies ist nicht der Status einer Berichtskomponente.",
+          "fr" : "Statut de l'ensemble du rapport. Remarque : il ne s'agit pas du statut d'un des composants du rapport.",
+          "en" : "The status of the entire report. Note: This is not the status of any of the report components."
+        },
+        "annotations" : {
+          "comment" : "Multiple instances are allowed to represent different aspects or categories of status."
+        },
+        "aqlPath" : "/context/other_context[at0001]/items[at0005]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "case_identification",
+        "name" : "Case identification",
+        "localizedName" : "Case identification",
+        "rmType" : "CLUSTER",
+        "nodeId" : "openEHR-EHR-CLUSTER.case_identification.v0",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Fallidentifikation",
+          "fr" : "Identification de cas",
+          "en" : "Case identification"
+        },
+        "localizedDescriptions" : {
+          "de" : "Zur Erfassung von Details zur Identifikation eines Falls im Gesundheitswesen.",
+          "fr" : "Pour enregistrer des détails d'identification d'un cas à des fins de santé publique.",
+          "en" : "To record case identification details for public health purposes."
+        },
+        "aqlPath" : "/context/other_context[at0001]/items[openEHR-EHR-CLUSTER.case_identification.v0]",
+        "children" : [ {
+          "id" : "case_identifier",
+          "name" : "Case identifier",
+          "localizedName" : "Case identifier",
+          "rmType" : "DV_TEXT",
+          "nodeId" : "at0001",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Fall-Kennung",
+            "fr" : "Identifiant de cas",
+            "en" : "Case identifier"
+          },
+          "localizedDescriptions" : {
+            "de" : "Der Bezeichner/die Kennung dieses Falls.",
+            "fr" : "L'identifiant de ce cas.",
+            "en" : "The identifier of this case."
+          },
+          "aqlPath" : "/context/other_context[at0001]/items[openEHR-EHR-CLUSTER.case_identification.v0]/items[at0001]/value",
+          "inputs" : [ {
+            "type" : "TEXT"
+          } ]
+        } ]
+      }, {
+        "id" : "comment",
+        "name" : "Comment",
+        "localizedName" : "Comment",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0007",
+        "min" : 0,
+        "max" : -1,
+        "localizedNames" : {
+          "de" : "*Comment (en)",
+          "fr" : "Commentaire",
+          "en" : "Comment"
+        },
+        "localizedDescriptions" : {
+          "de" : "*A narrative statement concerning the diagnostic report as a whole. (en)",
+          "fr" : "Un texte descriptif concernant le rapport de diagnostic dans son ensemble.",
+          "en" : "A narrative statement concerning the diagnostic report as a whole."
+        },
+        "annotations" : {
+          "comment" : "For example: justification for a change or cancellation, recommended time frame for action, or a recommendation to repeat the investigation."
+        },
+        "aqlPath" : "/context/other_context[at0001]/items[at0007]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "start_time",
+        "name" : "Start_time",
+        "rmType" : "DV_DATE_TIME",
+        "min" : 1,
+        "max" : 1,
+        "aqlPath" : "/context/start_time",
+        "inputs" : [ {
+          "type" : "DATETIME"
+        } ],
+        "inContext" : true
+      }, {
+        "id" : "setting",
+        "name" : "Setting",
+        "rmType" : "DV_CODED_TEXT",
+        "min" : 1,
+        "max" : 1,
+        "aqlPath" : "/context/setting",
+        "inputs" : [ {
+          "suffix" : "code",
+          "type" : "TEXT"
+        }, {
+          "suffix" : "value",
+          "type" : "TEXT"
+        } ],
+        "inContext" : true
+      } ]
+    }, {
+      "id" : "problem_diagnosis",
+      "name" : "Problem/Diagnosis",
+      "localizedName" : "Problem/Diagnosis",
+      "rmType" : "EVALUATION",
+      "nodeId" : "openEHR-EHR-EVALUATION.problem_diagnosis.v1",
+      "min" : 1,
+      "max" : -1,
+      "localizedNames" : {
+        "de" : "Diagnose/Symptom",
+        "fr" : "Problème/Diagnostic",
+        "en" : "Problem/Diagnosis"
+      },
+      "localizedDescriptions" : {
+        "de" : "Angaben über einen einzelnen identifizierten Gesundheitszustand, eine Verletzung, eine Behinderung oder ein Problem, welches das körperliche, geistige und/oder soziale Wohlergehen einer Einzelperson beeinträchtigt.",
+        "fr" : "Informations détaillées concernant un état de santé, une blessure, un handicap ou tout autre problème identifié ayant une incidence sur le bien-être physique, mental et/ou social d’une personne.",
+        "en" : "Details about a single identified health condition, injury, disability or any other issue which impacts on the physical, mental and/or social well-being of an individual."
+      },
+      "annotations" : {
+        "comment" : "Clear delineation between the scope of a problem versus a diagnosis is not easy to achieve in practice. For the purposes of clinical documentation with this archetype, problem and diagnosis are regarded as a continuum, with increasing levels of detail and supportive evidence usually providing weight towards the label of 'diagnosis'."
+      },
+      "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]",
+      "children" : [ {
+        "id" : "problem_diagnosis_name",
+        "name" : "Problem/Diagnosis name",
+        "localizedName" : "Problem/Diagnosis name",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0002",
+        "min" : 1,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Diagnose-/Symptombezeichnung",
+          "fr" : "Nom du problème/diagnostic",
+          "en" : "Problem/Diagnosis name"
+        },
+        "localizedDescriptions" : {
+          "de" : "Namentliche Bezeichnung des Symptoms (\"medical Problem\") oder der Diagnose.",
+          "fr" : "Identification du problème ou du diagnostic, par son nom.",
+          "en" : "Identification of the problem or diagnosis, by name."
+        },
+        "annotations" : {
+          "comment" : "Coding of the name of the problem or diagnosis with a terminology is preferred, where possible."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0002]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "clinical_description",
+        "name" : "Clinical description",
+        "localizedName" : "Clinical description",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0009",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Klinische Beschreibung",
+          "fr" : "Description clinique",
+          "en" : "Clinical description"
+        },
+        "localizedDescriptions" : {
+          "de" : "Beschreibung des Problems oder der Diagnose.",
+          "fr" : "Description narrative du problème ou du diagnostic.",
+          "en" : "Narrative description about the problem or diagnosis."
+        },
+        "annotations" : {
+          "comment" : "Use to provide background and context, including evolution, episodes or exacerbations, progress and any other relevant details, about the problem or diagnosis."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0009]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "anatomical_location",
+        "name" : "Anatomical location",
+        "localizedName" : "Anatomical location",
+        "rmType" : "CLUSTER",
+        "nodeId" : "openEHR-EHR-CLUSTER.anatomical_location.v1",
+        "min" : 0,
+        "max" : -1,
+        "localizedNames" : {
+          "de" : "Anatomische Lokalisation",
+          "fr" : "Localisation anatomique",
+          "en" : "Anatomical location"
+        },
+        "localizedDescriptions" : {
+          "de" : "Eine physische Stelle am oder innerhalb des menschlichen Körpers.",
+          "fr" : "Site physique sur ou dans le corps humain.",
+          "en" : "A physical site on or within the human body."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.anatomical_location.v1]",
+        "children" : [ {
+          "id" : "body_site_name",
+          "name" : "Body site name",
+          "localizedName" : "Body site name",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0001",
+          "min" : 1,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Name der Körperstelle",
+            "fr" : "Nom du site corporel",
+            "en" : "Body site name"
+          },
+          "localizedDescriptions" : {
+            "de" : "Identifikation einer einzelnen physischen Stelle entweder am oder innerhalb des menschlichen Körpers.",
+            "fr" : "Identification d'un site physique unique sur ou dans le corps humain.",
+            "en" : "Identification of a single physical site either on, or within, the human body."
+          },
+          "annotations" : {
+            "comment" : "This data element is the only mandated data point in this archetype and should be used as the primary data point to record an anatomical location with a commonly used name. It is strongly recommended that 'Body site name' be recorded as specifically as is anatomically possible. For example: record 'upper eyelid' rather than recording 'eyelid' with 'upper' as a qualifier; 'fifth rib' rather than 'rib' with a numeric qualifier. Use the other data elements for laterality, aspect, region and anatomical line to provide more detail.\r\n\r\nThis data element should be coded with a terminology capable of triggering decision support, where possible - an appropriate termset for use here could comprise individual concepts or a list of precoordinated terms. Free text should be used only if there is no appropriate terminology available.\r\n\r\nIf 'Body site name' is already identified in an archetype in which this Anatomical location archetype has been nested, then this data element may be redundant. However, it might be reasonable to duplicate 'Body site name' in this archetype to support semantic querying using this archetype, instead of the archetype in which it has been nested.",
+            "fhir_mapping" : "Condition.bodySite"
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.anatomical_location.v1]/items[at0001]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "TEXT",
+            "listOpen" : true,
+            "terminology" : "//fhir.hl7.org/ValueSet/$expand?url=http://hl7.org/fhir/ValueSet/body-site"
+          }, {
+            "suffix" : "value",
+            "type" : "TEXT",
+            "terminology" : "//fhir.hl7.org/ValueSet/$expand?url=http://hl7.org/fhir/ValueSet/body-site"
+          }, {
+            "suffix" : "other",
+            "type" : "TEXT"
+          } ]
+        }, {
+          "id" : "laterality",
+          "name" : "Laterality",
+          "localizedName" : "Laterality",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0002",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Lateralität",
+            "fr" : "Latéralité",
+            "en" : "Laterality"
+          },
+          "localizedDescriptions" : {
+            "de" : "Die Seite des Körpers, an der sich die identifizierte Körperstelle befindet.",
+            "fr" : "Le côté du corps sur lequel se trouve le site identifié.",
+            "en" : "The side of the body on which the identified body site is located."
+          },
+          "annotations" : {
+            "comment" : "If the 'Body site name' includes a pre-coordinated term that already specifies laterality, this data element may be redundant. If the findings require documentation of a body site on both the left and right sides of the body, or involving both sides of a paired structure or region, use 'Left and right' only when the same anatomical site is affected on both sides and side-specific detail is not required. If the findings differ significantly between sides, each should be recorded as a separate instance of this archetype with the appropriate laterality."
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.anatomical_location.v1]/items[at0002]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0004",
+              "label" : "Right",
+              "localizedLabels" : {
+                "de" : "Rechts",
+                "fr" : "Droit",
+                "en" : "Right"
+              },
+              "localizedDescriptions" : {
+                "de" : "Die rechte Körperseite.",
+                "fr" : "Côté droit du corps.",
+                "en" : "Right side of the body."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::24028007]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0003",
+              "label" : "Left",
+              "localizedLabels" : {
+                "de" : "Links",
+                "fr" : "Gauche",
+                "en" : "Left"
+              },
+              "localizedDescriptions" : {
+                "de" : "Die linke Körperseite.",
+                "fr" : "Côté gauche du corps.",
+                "en" : "Left side of the body."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::7771000]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0083",
+              "label" : "Right and left",
+              "localizedLabels" : {
+                "de" : "*Right and left (en)",
+                "fr" : "*Right and left (en)",
+                "en" : "Right and left"
+              },
+              "localizedDescriptions" : {
+                "de" : "*Both the right and sides of the body, or involving both sides of a paired organ, body structure, or anatomical region. (en)",
+                "fr" : "*Both the right and sides of the body, or involving both sides of a paired organ, body structure, or anatomical region. (en)",
+                "en" : "Both the right and left sides of the body, or involving both sides of a paired organ, body structure, or anatomical region."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::51440002]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            } ]
+          } ],
+          "termBindings" : {
+            "SNOMED-CT" : {
+              "value" : "[SNOMED-CT::272741003]",
+              "terminologyId" : "SNOMED-CT"
+            }
+          }
+        } ]
+      }, {
+        "id" : "cause",
+        "name" : "Cause",
+        "localizedName" : "Cause",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0078",
+        "min" : 0,
+        "max" : -1,
+        "localizedNames" : {
+          "de" : "Ätiologie",
+          "fr" : "Cause",
+          "en" : "Cause"
+        },
+        "localizedDescriptions" : {
+          "de" : "Die Ursache, eine Reihe von Ursachen oder eine Art und Weise der Verursachung des Problems oder der Diagnose.",
+          "fr" : "Une cause, un ensemble de causes ou un mécanisme de causalité du problème ou du diagnostic.",
+          "en" : "A cause, set of causes, or manner of causation of the problem or diagnosis."
+        },
+        "annotations" : {
+          "comment" : "Also known as 'aetiology' or 'etiology'. Coding with an external terminology is preferred, where possible."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0078]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "date_time_of_onset",
+        "name" : "Date/time of onset",
+        "localizedName" : "Date/time of onset",
+        "rmType" : "DV_DATE_TIME",
+        "nodeId" : "at0077",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Datum des erstmaligen Auftretens",
+          "fr" : "Date/heure d'apparition",
+          "en" : "Date/time of onset"
+        },
+        "localizedDescriptions" : {
+          "de" : "Geschätzte oder exakte Zeit (bzw. Datum), zu der die Krankheitsanzeichen oder Symptome zum ersten mal beobachtet wurden.",
+          "fr" : "Date/heure estimées ou réelles auxquelles les signes ou symptômes du problème ou du diagnostic ont été observés pour la première fois.",
+          "en" : "Estimated or actual date/time that signs or symptoms of the problem/diagnosis were first observed."
+        },
+        "annotations" : {
+          "comment" : "Data captured/imported as \"Age at onset\" should be converted to a date using the subject's date of birth.",
+          "fhir_mapping" : "Condition.onset[x]:onsetPeriod.start"
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0077]/value",
+        "inputs" : [ {
+          "type" : "DATETIME"
+        } ]
+      }, {
+        "id" : "date_time_clinically_recognised",
+        "name" : "Date/time clinically recognised",
+        "localizedName" : "Date/time clinically recognised",
+        "rmType" : "DV_DATE_TIME",
+        "nodeId" : "at0003",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Datum/Zeitpunkt der klinischen Feststellung",
+          "fr" : "Date/heure de reconnaissance clinique",
+          "en" : "Date/time clinically recognised"
+        },
+        "localizedDescriptions" : {
+          "de" : "Geschätzte oder exakte Zeit (bzw. Datum), zu der die Diagnose oder das Problem von einer medizinischen Fachkraft festgestellt wurde.",
+          "fr" : "Date/heure estimées ou réelles auxquelles le diagnostic ou le problème a été reconnue par un professionnel de santé.",
+          "en" : "Estimated or actual date/time the diagnosis or problem was recognised by a healthcare professional."
+        },
+        "annotations" : {
+          "comment" : "Partial dates are acceptable. If the subject of care is under the age of one year, then the complete date or a minimum of the month and year is necessary to enable accurate age calculations - for example, if used to drive decision support. Data captured/imported as \"Age at time of clinical recognition\" should be converted to a date using the subject's date of birth.",
+          "fhir_mapping" : "Condition.recordedDate"
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0003]/value",
+        "inputs" : [ {
+          "type" : "DATETIME"
+        } ]
+      }, {
+        "id" : "severity",
+        "name" : "Severity",
+        "localizedName" : "Severity",
+        "rmType" : "DV_CODED_TEXT",
+        "nodeId" : "at0005",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Schweregrad",
+          "fr" : "Gravité",
+          "en" : "Severity"
+        },
+        "localizedDescriptions" : {
+          "de" : "Eine Gesamtbeurteilung des Schweregrades des Problems oder der Diagnose.",
+          "fr" : "Évaluation de la gravité globale du problème ou du diagnostic.",
+          "en" : "An assessment of the overall severity of the problem or diagnosis."
+        },
+        "annotations" : {
+          "comment" : "If severity is included in the Problem/diagnosis name via precoordinated codes, this data element becomes redundant. Note: more specific grading of severity can be recorded using the Specific details SLOT.",
+          "fhir_mapping" : "Condition.severity"
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0005]/value",
+        "inputs" : [ {
+          "suffix" : "code",
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0047",
+            "label" : "Mild",
+            "localizedLabels" : {
+              "de" : "Leicht",
+              "fr" : "Légère",
+              "en" : "Mild"
+            },
+            "localizedDescriptions" : {
+              "de" : "Das Problem oder die Diagnose beeinträchtigt die normale Aktivität nicht, bzw. verursacht nicht bleibende gesundheitliche Schäden, falls es nicht behandelt wird.",
+              "fr" : "Le problème ou le diagnostic n’entrave pas l’activité normale, mais peut nuire à la santé s’il n’est pas traité.",
+              "en" : "The problem or diagnosis does not interfere with normal activity or may cause damage to health if left untreated."
+            }
+          }, {
+            "value" : "at0048",
+            "label" : "Moderate",
+            "localizedLabels" : {
+              "de" : "Mäßig",
+              "fr" : "Modéré",
+              "en" : "Moderate"
+            },
+            "localizedDescriptions" : {
+              "de" : "Das Problem oder die Diagnose beeinträchtigt die normale Aktivität oder verursacht bleibende gesundheitliche Schäden, falls es nicht behandelt wird.",
+              "fr" : "Le problème ou le diagnostic perturbe le déroulement normal des activités ou, s’il n’est pas traité, risque de nuire à la santé.",
+              "en" : "The problem or diagnosis causes interference with normal activity or will damage health if left untreated."
+            }
+          }, {
+            "value" : "at0049",
+            "label" : "Severe",
+            "localizedLabels" : {
+              "de" : "Schwer",
+              "fr" : "Grave",
+              "en" : "Severe"
+            },
+            "localizedDescriptions" : {
+              "de" : "Das Problem oder die Diagnose verhindert die normale Aktivität oder verursacht schwerwiegende gesundheitliche Schäden, falls es nicht behandelt wird.",
+              "fr" : "Le problème ou le diagnostic empêche l’activité normale ou portera gravement atteinte à la santé s’il n’est pas traité.",
+              "en" : "The problem or diagnosis prevents normal activity or will seriously damage health if left untreated."
+            }
+          } ]
+        } ]
+      }, {
+        "id" : "impact",
+        "name" : "Impact",
+        "localizedName" : "Impact",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0080",
+        "min" : 0,
+        "max" : -1,
+        "localizedNames" : {
+          "de" : "Auswirkungen",
+          "fr" : "Impact",
+          "en" : "Impact"
+        },
+        "localizedDescriptions" : {
+          "de" : "Gesamtbeurteilung der Auswirkungen der Diagnose/des Symptoms auf den Patienten.",
+          "fr" : "Évaluation globale de l’impact d’un problème de santé sur le patient concerné.",
+          "en" : "Overall assessment of the impact of a health problem for the specific patient."
+        },
+        "annotations" : {
+          "comment" : "The same diagnosis, with the same severity, has a different impact on each patient. This relevance qualifier implies adjusting the overall impact of that health problem according to the patient's characteristics.\r\nFor example: Two patients have the same diagnosis. First-degree burn.\r\nOne is a healthy person, the other is a diabetic patient.\r\nThe impact for that problem in a diabetic patient is HIGHER (more risk of infection..., longuer time healing).\r\nThis element is meant to allow for multiple types of impact, including but not limited to: clinical treatment, home functioning, work life."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0080]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "course_description",
+        "name" : "Course description",
+        "localizedName" : "Course description",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0072",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Beschreibung des Verlaufs",
+          "fr" : "Description du cours",
+          "en" : "Course description"
+        },
+        "localizedDescriptions" : {
+          "de" : "Beschreibung des Problem-/ Diagnoseverlaufs seit Beginn.",
+          "fr" : "Description narrative de l'évolution du problème ou du diagnostic depuis son apparition.",
+          "en" : "Narrative description about the course of the problem or diagnosis since onset."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0072]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "date_time_of_resolution",
+        "name" : "Date/time of resolution",
+        "localizedName" : "Date/time of resolution",
+        "rmType" : "DV_DATE_TIME",
+        "nodeId" : "at0030",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Datum/Zeitpunkt der Genesung",
+          "fr" : "Date/heure de résolution",
+          "en" : "Date/time of resolution"
+        },
+        "localizedDescriptions" : {
+          "de" : "Geschätzte oder exakte Zeit (bzw. Datum), zu der von einer medizinischen Fachkraft die Genesung oder die Remission des Problems oder der Diagnose festgestellt wurde.",
+          "fr" : "Date/heure estimées ou réelles de la résolution ou de la rémission de ce problème ou de ce diagnostic, telles que déterminées par un professionnel de santé.",
+          "en" : "Estimated or actual date/time of resolution or remission for this problem or diagnosis, as determined by a healthcare professional."
+        },
+        "annotations" : {
+          "comment" : "Partial dates are acceptable. If the subject of care is under the age of one year, then the complete date or a minimum of the month and year is necessary to enable accurate age calculations - for example, if used to drive decision support. Data captured/imported as \"Age at time of resolution\" should be converted to a date using the subject's date of birth.\r\n",
+          "fhir_mapping" : "Condition.onset[x]:onsetPeriod.end"
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0030]/value",
+        "inputs" : [ {
+          "type" : "DATETIME"
+        } ]
+      }, {
+        "id" : "problem_diagnosis_qualifier",
+        "name" : "Problem/Diagnosis qualifier",
+        "localizedName" : "Problem/Diagnosis qualifier",
+        "rmType" : "CLUSTER",
+        "nodeId" : "openEHR-EHR-CLUSTER.problem_qualifier.v2",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Problem/Diagnose Attribut",
+          "fr" : "Qualificatif du problème/diagnostic",
+          "en" : "Problem/Diagnosis qualifier"
+        },
+        "localizedDescriptions" : {
+          "de" : "Kontextabhängiges oder temporäres Attribut für ein bestimmtes Problem oder eine bestimmte Diagnose.",
+          "fr" : "Qualificatif contextuel ou temporel d’un problème ou diagnostic spécifié.",
+          "en" : "Contextual or temporal qualifier for a specified problem or diagnosis."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]",
+        "children" : [ {
+          "id" : "diagnostic_status",
+          "name" : "Diagnostic status",
+          "localizedName" : "Diagnostic status",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0004",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Diagnosestatus",
+            "fr" : "Statut diagnostique",
+            "en" : "Diagnostic status"
+          },
+          "localizedDescriptions" : {
+            "de" : "Stadium oder Phase des diagnostischen Prozesses.",
+            "fr" : "Étape ou phase du processus diagnostique.",
+            "en" : "Stage or phase of diagnostic process."
+          },
+          "annotations" : {
+            "comment" : "The status is usually determined by a combination of the timing of diagnosis plus level of clinical certainty resulting from diagnostic tests and clinical evidence available. This data element and 'Diagnostic certainty' in EVALUATION.problem_diagnosis are two important axes of the diagnostic process, and valid combinations will need to be presented by software that exposes both data elements, so it is not possible for users to select conflicting combinations. \r\nPreliminary or working diagnoses are intended to represent the single most likely choice out of all differential diagnosis options.",
+            "fhir_mapping" : "Condition.verificationStatus"
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0004]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0016",
+              "label" : "Preliminary",
+              "localizedLabels" : {
+                "de" : "Vorläufig",
+                "fr" : "Préliminaire",
+                "en" : "Preliminary"
+              },
+              "localizedDescriptions" : {
+                "de" : "Die Initialdiagnose, welche normalerweise auf einem geringen Level von klinischer Sicherheit beruht. Sie kann sich ändern, wenn Testergebnisse, Hinweise oder Empfehlungen verfügbar sind.",
+                "fr" : "Diagnostic initial, généralement associé à un faible degré de certitude clinique. Il peut être modifié lorsque des résultats d’examens ou des avis complémentaires deviennent disponibles.",
+                "en" : "The initial diagnosis made, usually associated with a low level of clinical certainty. It may change as test results or advice become available."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::148006]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0017",
+              "label" : "Working",
+              "localizedLabels" : {
+                "de" : "In Bearbeitung",
+                "fr" : "De travail",
+                "en" : "Working"
+              },
+              "localizedDescriptions" : {
+                "de" : "Eine vorübergehende Diagnose, bei welcher Testergebnisse und klinische Hinweise oder Empfehlungen noch ausstehen, welche aber bereits auf einer soliden klinischen Sicherheit beruht. Sobald weitere Testresultate und klinische Hinweise oder Empfehlungen zur Verfügung stehen, kann sich die Diagnose noch ändern.",
+                "fr" : "Diagnostic provisoire reposant sur un degré raisonnable de certitude clinique, mais dans l’attente de résultats d’examens ou d’avis cliniques complémentaires. Il peut encore être modifié lorsque ces résultats ou avis deviennent disponibles.",
+                "en" : "Interim diagnosis, based on a reasonable amount of clinical certainty but pending further test results or clinical advice. It may still change as test results or advice become available."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::5558000]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0018",
+              "label" : "Established",
+              "localizedLabels" : {
+                "de" : "Festgestellt",
+                "fr" : "Établi",
+                "en" : "Established"
+              },
+              "localizedDescriptions" : {
+                "de" : "Die endgültige Diagnose, welche auf einem hohen Level von klinischer Sicherheit beruht, die klinische Anhaltspunkte von Testergebnissen beinhalten kann. Es ist nicht zu erwarten, dass die Diagnose sich noch ändert.",
+                "fr" : "Diagnostic définitif et étayé, reposant sur un degré élevé de certitude clinique et pouvant inclure des éléments cliniques issus des résultats d’examens. Il n’est pas censé être modifié.",
+                "en" : "Final substantiated diagnosis, based on a high level of clinical certainty, which may include clinical evidence from test results. It is not expected to change."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::14657009]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0088",
+              "label" : "Refuted",
+              "localizedLabels" : {
+                "de" : "Widerlegt",
+                "fr" : "Réfuté",
+                "en" : "Refuted"
+              },
+              "localizedDescriptions" : {
+                "de" : "Die zuvor gestellte Diagnose wurde klinisch neu bewertet oder mit einem hohen Level an klinischer Sicherheit widerlegt. Dieser Status wird zur Korrektur von Fehlern in der Gesundheitsakte benutzt.",
+                "fr" : "Diagnostic précédemment enregistré qui a été réévalué cliniquement ou infirmé avec un degré élevé de certitude clinique. Ce statut est utilisé pour corriger une erreur dans le dossier de santé.",
+                "en" : "The previously recorded diagnosis has been clinically reassessed or disproved with a high level of clinical certainty. This status is used to correct an error in the health record."
+              }
+            } ],
+            "listOpen" : true
+          }, {
+            "suffix" : "other",
+            "type" : "TEXT"
+          } ],
+          "termBindings" : {
+            "SNOMED-CT" : {
+              "value" : "[SNOMED-CT::106229004]",
+              "terminologyId" : "SNOMED-CT"
+            }
+          }
+        }, {
+          "id" : "disorder_category",
+          "name" : "Disorder category",
+          "localizedName" : "Disorder category",
+          "rmType" : "DV_TEXT",
+          "nodeId" : "at0111",
+          "min" : 0,
+          "max" : -1,
+          "localizedNames" : {
+            "de" : "*Disorder category (en)",
+            "fr" : "Catégorie de l’affection",
+            "en" : "Disorder category"
+          },
+          "localizedDescriptions" : {
+            "de" : "*A high‑level grouping of the problem or diagnosis. (en)",
+            "fr" : "Regroupement de haut niveau du problème ou du diagnostic.",
+            "en" : "A high‑level grouping of the problem or diagnosis."
+          },
+          "annotations" : {
+            "comment" : "For example: 'Cancer', 'Mental health and/or addiction', 'Infectious disease', 'Rare disease'. \r\nCoding with a terminology is preferred, where possible."
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0111]/value",
+          "inputs" : [ {
+            "type" : "TEXT"
+          } ]
+        }, {
+          "id" : "current_past",
+          "name" : "Current/Past?",
+          "localizedName" : "Current/Past?",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0060",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Aktuell/Vergangen?",
+            "fr" : "Actuel/Antérieur?",
+            "en" : "Current/Past?"
+          },
+          "localizedDescriptions" : {
+            "de" : "Eine Kategorie, die die Aufteilung der Problemlisten der Probleme und der Diagnosen in aktuell und vergangen unterstützt.",
+            "fr" : "Catégorie permettant de répartir les problèmes et les diagnostics entre les listes des problèmes actuels et des antécédents.",
+            "en" : "Category that supports division of problems and diagnoses into Current or Past problem lists."
+          },
+          "annotations" : {
+            "comment" : "The Current/Past and Active/Inactive data elements have similar clinical impact but represent slightly different semantics. Both are actively used in different clinical settings, but usually not together. If an Active/Inactive qualifier is recorded, then this data element is likely to be redundant. An exception where a condition can be current but inactive is asthma that is not causing acute symptoms."
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0060]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0062",
+              "label" : "Current",
+              "localizedLabels" : {
+                "de" : "Aktuell",
+                "fr" : "Actuel",
+                "en" : "Current"
+              },
+              "localizedDescriptions" : {
+                "de" : "Eine Diagnose, die derzeit besteht.",
+                "fr" : "Problème ou diagnostic présent actuellement.",
+                "en" : "An issue occuring at present."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::15240007]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0061",
+              "label" : "Past",
+              "localizedLabels" : {
+                "de" : "Vergangen",
+                "fr" : "Antérieur",
+                "en" : "Past"
+              },
+              "localizedDescriptions" : {
+                "de" : "Eine Diagnose, die in der Vergangenheit aufgetreten ist.",
+                "fr" : "Problème ou diagnostic survenu dans le passé.",
+                "en" : "An issue which ocurred in the past."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::410513005]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            } ]
+          } ],
+          "termBindings" : {
+            "SNOMED-CT" : {
+              "value" : "[SNOMED-CT::410511007]",
+              "terminologyId" : "SNOMED-CT"
+            }
+          }
+        }, {
+          "id" : "resolution_phase",
+          "name" : "Resolution phase",
+          "localizedName" : "Resolution phase",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0083",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Genesungsphase",
+            "fr" : "Phase de résolution",
+            "en" : "Resolution phase"
+          },
+          "localizedDescriptions" : {
+            "de" : "Die Phase der Heilung eines akuten Problems oder einer Diagnose.",
+            "fr" : "Phase de résolution ou de guérison d’un problème ou d’un diagnostic aigu.",
+            "en" : "Phase of healing for an acute problem or diagnosis."
+          },
+          "annotations" : {
+            "comment" : "For example: tracking the progress of resolution of a middle ear infection.",
+            "fhir_mapping" : "Condition.clinicalStatus"
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0083]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0084",
+              "label" : "Resolved",
+              "localizedLabels" : {
+                "de" : "Genesen",
+                "fr" : "Résolue",
+                "en" : "Resolved"
+              },
+              "localizedDescriptions" : {
+                "de" : "Das Problem oder die Diagnose hat die normalen Phasen der Wiederherstellung oder der Heilung durchlaufen und kann als vollständig genesen angesehen werden.",
+                "fr" : "Le problème ou le diagnostic a achevé les phases normales de rétablissement ou de guérison et peut être considéré comme résolu.",
+                "en" : "Problem or diagnosis has completed the normal phases of restoration or healing and can be considered resolved."
+              }
+            }, {
+              "value" : "at0097",
+              "label" : "Relapsed",
+              "localizedLabels" : {
+                "de" : "Rückfall",
+                "fr" : "En rechute",
+                "en" : "Relapsed"
+              },
+              "localizedDescriptions" : {
+                "de" : "Das Problem oder die Diagnose hat sich nach einer vorübergehenden Besserung verschlechtert.",
+                "fr" : "Le problème ou le diagnostic s’est aggravé après une période d’amélioration temporaire.",
+                "en" : "Problem or diagnosis has deteriorated after a period of temporary improvement."
+              }
+            } ],
+            "listOpen" : true
+          }, {
+            "suffix" : "other",
+            "type" : "TEXT"
+          } ]
+        }, {
+          "id" : "remission_status",
+          "name" : "Remission status",
+          "localizedName" : "Remission status",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0089",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Remissionsstatus",
+            "fr" : "Statut de rémission",
+            "en" : "Remission status"
+          },
+          "localizedDescriptions" : {
+            "de" : "Der Remissionsstatus einer nicht heilbaren Krankheit.",
+            "fr" : "Statut de la rémission d’un diagnostic incurable.",
+            "en" : "Status of the remission of an incurable diagnosis."
+          },
+          "annotations" : {
+            "comment" : "For example: the status of a cancer or haematological diagnosis.",
+            "fhir_mapping" : "Condition.clinicalStatus"
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0089]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0090",
+              "label" : "In remission",
+              "localizedLabels" : {
+                "de" : "In Remission",
+                "fr" : "En rémission",
+                "en" : "In remission"
+              },
+              "localizedDescriptions" : {
+                "de" : "Keine anhaltenden Anzeichen oder Symptome der Krankheit konnten festgestellt werden.",
+                "fr" : "Aucun signe ou symptôme persistant de la maladie n’a été identifié.",
+                "en" : "No ongoing signs or symptoms of the disease have been identified."
+              }
+            } ],
+            "listOpen" : true
+          }, {
+            "suffix" : "other",
+            "type" : "TEXT"
+          } ]
+        }, {
+          "id" : "occurrence",
+          "name" : "Occurrence",
+          "localizedName" : "Occurrence",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0071",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Auftreten",
+            "fr" : "Occurrence",
+            "en" : "Occurrence"
+          },
+          "localizedDescriptions" : {
+            "de" : "Die Kategorie des Auftretens des Problems oder der Diagnose.",
+            "fr" : "Catégorie de l'occurrence de ce problème ou diagnostic.",
+            "en" : "Category of the occurrence for this problem or diagnosis."
+          },
+          "annotations" : {
+            "comment" : "This data element can be an additional qualifier to the 'New' value in the 'Episodicity' value set, that is a condition such as asthma can have recurring new episodes that have periods of resolution in between. However it can be important to identify the first ever episode of asthma from all of the other episodes.",
+            "fhir_mapping" : "Condition.clinicalStatus"
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0071]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0096",
+              "label" : "Recurrence",
+              "localizedLabels" : {
+                "de" : "Rezidiv",
+                "fr" : "Récurrence",
+                "en" : "Recurrence"
+              },
+              "localizedDescriptions" : {
+                "de" : "Das erneute Auftreten des gleichen Problems oder der gleichen Diagnose nach einer vorherigen behobenen Episode.",
+                "fr" : "Nouvelle occurrence du même problème ou diagnostic après la résolution d’un épisode précédent.",
+                "en" : "New occurrence of the same problem or diagnosis after a previous episode was resolved."
+              }
+            } ],
+            "listOpen" : true
+          }, {
+            "suffix" : "other",
+            "type" : "TEXT"
+          } ]
+        }, {
+          "id" : "course_label",
+          "name" : "Course label",
+          "localizedName" : "Course label",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0077",
+          "min" : 0,
+          "max" : 1,
+          "localizedNames" : {
+            "de" : "Verlaufsbeschreibung",
+            "fr" : "Profil évolutif",
+            "en" : "Course label"
+          },
+          "localizedDescriptions" : {
+            "de" : "Die Kategorie, die die Geschwindigkeit des Auftretens und/oder die Dauer sowie das Anhalten des Problems oder der Diagnose beschreibt.",
+            "fr" : "Catégorie caractérisant le problème ou le diagnostic selon sa rapidité d’apparition, sa durée et/ou sa persistance.",
+            "en" : "Category reflecting the speed of onset and/or duration and persistence of the problem or diagnosis."
+          },
+          "annotations" : {
+            "comment" : "Definitions of acute vs chronic will differ for each diagnosis."
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0077]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0081",
+              "label" : "Acute",
+              "localizedLabels" : {
+                "de" : "Akut",
+                "fr" : "Aigu",
+                "en" : "Acute"
+              },
+              "localizedDescriptions" : {
+                "de" : "Ein Problem oder eine Diagnose mit schnellem Auftreten, einem kurzen Verlauf oder beidem.",
+                "fr" : "Problème ou diagnostic se caractérisant par une apparition rapide, une évolution brève, ou les deux.",
+                "en" : "A problem or diagnosis with a rapid onset, a short course, or both."
+              }
+            }, {
+              "value" : "at0094",
+              "label" : "Acute-on-chronic",
+              "localizedLabels" : {
+                "de" : "Akut bei chronisch",
+                "fr" : "Aigu sur chronique",
+                "en" : "Acute-on-chronic"
+              },
+              "localizedDescriptions" : {
+                "de" : "Ein Problem oder eine Diagnose mit einem akuten Schub einer chronischen Erkrankung.",
+                "fr" : "Problème ou diagnostic associé à une exacerbation aiguë d’une affection chronique.",
+                "en" : "A problem or diagnosis with an acute exacerbation of a chronic condition."
+              }
+            }, {
+              "value" : "at0079",
+              "label" : "Chronic",
+              "localizedLabels" : {
+                "de" : "Chronisch",
+                "fr" : "Chronique",
+                "en" : "Chronic"
+              },
+              "localizedDescriptions" : {
+                "de" : "Ein Problem oder eine Diagnose mit beständigen, lang anhaltenden oder sich im Laufe der Zeit entwickelnden Auswirkungen.",
+                "fr" : "Problème ou diagnostic ayant des effets persistants ou de longue durée, ou qui évolue au fil du temps.",
+                "en" : "A problem or diagnosis with persistent or long-lasting effects, or that evolves over time."
+              }
+            } ]
+          } ],
+          "termBindings" : {
+            "SNOMED-CT" : {
+              "value" : "[SNOMED-CT::288524001]",
+              "terminologyId" : "SNOMED-CT"
+            }
+          }
+        }, {
+          "id" : "diagnostic_category",
+          "name" : "Diagnostic category",
+          "localizedName" : "Diagnostic category",
+          "rmType" : "DV_CODED_TEXT",
+          "nodeId" : "at0063",
+          "min" : 0,
+          "max" : -1,
+          "localizedNames" : {
+            "de" : "Diagnostische Kategorie",
+            "fr" : "Catégorie diagnostique",
+            "en" : "Diagnostic category"
+          },
+          "localizedDescriptions" : {
+            "de" : "Die Kategorie des Problems oder der Diagnose innerhalb eines spezifischen Behandlungszeitraumes und/oder eines lokalen Behandlungskontextes.",
+            "fr" : "Catégorie du problème ou du diagnostic dans le cadre d’un épisode de soins et/ou d’un contexte de soins local spécifique.",
+            "en" : "Category of the problem or diagnosis within a specified episode of care and/or local care context."
+          },
+          "annotations" : {
+            "comment" : "This data element contains a value set commonly used in diagnostic categorisation. In episodic care contexts (commonly secondary care) it is common to categorise/organise diagnoses according to their relationship to the principal diagnosis being addressed during that episode of care. These categories may also be used for clinical coding, reporting and billing purposes. In some countries the diagnostic category may be known as a DRG.\r\n In addition, the free text choice permits use of other local value sets, as required."
+          },
+          "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[openEHR-EHR-CLUSTER.problem_qualifier.v2]/items[at0063]/value",
+          "inputs" : [ {
+            "suffix" : "code",
+            "type" : "CODED_TEXT",
+            "list" : [ {
+              "value" : "at0064",
+              "label" : "Principal diagnosis",
+              "localizedLabels" : {
+                "de" : "Hauptdiagnose",
+                "fr" : "Diagnostic principal",
+                "en" : "Principal diagnosis"
+              },
+              "localizedDescriptions" : {
+                "de" : "Die Diagnose wurde als Hauptgrund für eine Episode der zugewiesenen Patientenversorgung, eine Episode der stationären Pflege oder einen Besuch in der Einrichtung des Gesundheitswesens ermittelt.",
+                "fr" : "Diagnostic considéré comme le motif principal d’un épisode de soins hospitaliers, d’un épisode de soins en établissement résidentiel ou d’une consultation dans un établissement de santé.",
+                "en" : "The diagnosis determined to be the primary reason for an episode of admitted patient care, an episode of residential care or an attendance at the health care establishment."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::8319008]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0066",
+              "label" : "Secondary diagnosis",
+              "localizedLabels" : {
+                "de" : "Nebendiagnose",
+                "fr" : "Diagnostic secondaire",
+                "en" : "Secondary diagnosis"
+              },
+              "localizedDescriptions" : {
+                "de" : "Ein Problem oder eine Diagnose, die zur gleichen Zeit auftritt wie die Hauptdiagnose. Könnte auch als komorbider Zustand bezeichnet werden.",
+                "fr" : "Problème ou diagnostic présent simultanément au problème ou au diagnostic principal. Peut également être considéré comme une comorbidité.",
+                "en" : "A problem or diagnosis that occurs at the same time as the primary problem or diagnosis. May also be known as a comorbid condition."
+              },
+              "termBindings" : {
+                "SNOMED-CT" : {
+                  "value" : "[SNOMED-CT::85097005]",
+                  "terminologyId" : "SNOMED-CT"
+                }
+              }
+            }, {
+              "value" : "at0076",
+              "label" : "Complication",
+              "localizedLabels" : {
+                "de" : "Komplikation",
+                "fr" : "Complication",
+                "en" : "Complication"
+              },
+              "localizedDescriptions" : {
+                "de" : "Eine ungünstige Entwicklung eines Problems oder einer Diagnose.",
+                "fr" : "Évolution défavorable d’un problème ou d’un diagnostic.",
+                "en" : "An unfavorable evolution of a problem or diagnosis."
+              }
+            } ]
+          } ]
+        } ]
+      }, {
+        "id" : "diagnostic_certainty",
+        "name" : "Diagnostic certainty",
+        "localizedName" : "Diagnostic certainty",
+        "rmType" : "DV_CODED_TEXT",
+        "nodeId" : "at0073",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Diagnostische Sicherheit",
+          "fr" : "Certitude diagnostique",
+          "en" : "Diagnostic certainty"
+        },
+        "localizedDescriptions" : {
+          "de" : "Grad der Sicherheit, mit der die Diagnose festgestellt wurde.",
+          "fr" : "Le niveau de confiance dans l’identification du diagnostic.",
+          "en" : "The level of confidence in the identification of the diagnosis."
+        },
+        "annotations" : {
+          "comment" : "If an alternative valueset is required, these values can be added to the DV_TEXT data type in a template.",
+          "fhir_mapping" : "Condition.verificationStatus"
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0073]/value",
+        "inputs" : [ {
+          "suffix" : "code",
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0074",
+            "label" : "Suspected",
+            "localizedLabels" : {
+              "de" : "Vermutet",
+              "fr" : "Soupçonné",
+              "en" : "Suspected"
+            },
+            "localizedDescriptions" : {
+              "de" : "Die Diagnose wurde mit einem niedrigen Grad an Sicherheit gestellt.",
+              "fr" : "Le diagnostic a été établi avec un faible degré de certitude.",
+              "en" : "The diagnosis has been identified with a low level of certainty."
+            }
+          }, {
+            "value" : "at0076",
+            "label" : "Confirmed",
+            "localizedLabels" : {
+              "de" : "Bestätigt",
+              "fr" : "Confirmé",
+              "en" : "Confirmed"
+            },
+            "localizedDescriptions" : {
+              "de" : "Die Diagnose wurde anhand anerkannter Kriterien bestätigt.",
+              "fr" : "Le diagnostic a été confirmé au regard de critères reconnus.",
+              "en" : "The diagnosis has been confirmed against recognised criteria."
+            }
+          } ]
+        } ]
+      }, {
+        "id" : "comment",
+        "name" : "Comment",
+        "localizedName" : "Comment",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0069",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "de" : "Kommentar",
+          "fr" : "Commentaire",
+          "en" : "Comment"
+        },
+        "localizedDescriptions" : {
+          "de" : "Ergänzende Beschreibung des Problems oder der Diagnose, die nicht anderweitig erfasst wurde.",
+          "fr" : "Description complémentaire du problème ou du diagnostic non reprise dans d’autres champs.",
+          "en" : "Additional narrative about the problem or diagnosis not captured in other fields."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0069]/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "last_updated",
+        "name" : "Last updated",
+        "localizedName" : "Last updated",
+        "rmType" : "DV_DATE_TIME",
+        "nodeId" : "at0070",
+        "min" : 0,
+        "max" : 1,
+        "dependsOn" : [ "severity", "problem_diagnosis_qualifier", "impact", "diagnostic_certainty", "cause", "date_time_of_onset", "date_time_clinically_recognised", "problem_diagnosis_name", "date_time_of_resolution", "clinical_description", "comment", "course_description", "anatomical_location" ],
+        "localizedNames" : {
+          "de" : "Zuletzt aktualisiert",
+          "fr" : "Dernière mise à jour",
+          "en" : "Last updated"
+        },
+        "localizedDescriptions" : {
+          "de" : "Datum der letzten Aktualisierung der Diagnose bzw. des Problems.",
+          "fr" : "Date de la dernière mise à jour de ce problème ou de ce diagnostic.",
+          "en" : "The date this problem or diagnosis was last updated."
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/protocol[at0032]/items[at0070]/value",
+        "inputs" : [ {
+          "type" : "DATETIME"
+        } ]
+      }, {
+        "id" : "language",
+        "name" : "Language",
+        "rmType" : "CODE_PHRASE",
+        "min" : 1,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/language",
+        "inContext" : true
+      }, {
+        "id" : "encoding",
+        "name" : "Encoding",
+        "rmType" : "CODE_PHRASE",
+        "min" : 1,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/encoding",
+        "inContext" : true
+      }, {
+        "id" : "subject",
+        "name" : "Subject",
+        "rmType" : "PARTY_PROXY",
+        "min" : 1,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/subject",
+        "inputs" : [ {
+          "suffix" : "id",
+          "type" : "TEXT"
+        }, {
+          "suffix" : "id_scheme",
+          "type" : "TEXT"
+        }, {
+          "suffix" : "id_namespace",
+          "type" : "TEXT"
+        }, {
+          "suffix" : "name",
+          "type" : "TEXT"
+        } ],
+        "inContext" : true
+      } ]
+    }, {
+      "id" : "category",
+      "rmType" : "DV_CODED_TEXT",
+      "nodeId" : "",
+      "min" : 1,
+      "max" : 1,
+      "aqlPath" : "/category",
+      "inputs" : [ {
+        "suffix" : "code",
+        "type" : "CODED_TEXT",
+        "list" : [ {
+          "value" : "433",
+          "label" : "event",
+          "localizedLabels" : {
+            "de" : "",
+            "fr" : "",
+            "en" : "event"
+          }
+        } ],
+        "terminology" : "openehr"
+      } ],
+      "inContext" : true
+    }, {
+      "id" : "language",
+      "name" : "Language",
+      "rmType" : "CODE_PHRASE",
+      "min" : 1,
+      "max" : 1,
+      "aqlPath" : "/language",
+      "inContext" : true
+    }, {
+      "id" : "territory",
+      "name" : "Territory",
+      "rmType" : "CODE_PHRASE",
+      "min" : 1,
+      "max" : 1,
+      "aqlPath" : "/territory",
+      "inContext" : true
+    }, {
+      "id" : "composer",
+      "name" : "Composer",
+      "rmType" : "PARTY_PROXY",
+      "min" : 1,
+      "max" : 1,
+      "aqlPath" : "/composer",
+      "inputs" : [ {
+        "suffix" : "id",
+        "type" : "TEXT"
+      }, {
+        "suffix" : "id_scheme",
+        "type" : "TEXT"
+      }, {
+        "suffix" : "id_namespace",
+        "type" : "TEXT"
+      }, {
+        "suffix" : "name",
+        "type" : "TEXT"
+      } ],
+      "inContext" : true
+    } ]
+  }
+}
