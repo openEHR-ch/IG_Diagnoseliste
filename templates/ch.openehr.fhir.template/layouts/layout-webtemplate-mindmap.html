@@ -1,0 +1,38 @@
+---
+---
+{% assign localPage = page.path | split: "/" | last %}
+{% include fragment-modelType.html type='{{[type]}}' id='{{[id]}}' lang="{{[lang]}}" %}
+{% include fragment-pagebegin.html lang="{{[lang]}}" %}
+<!-- layouts\layout-webtemplate-mindmap.html (ch.openehr.fhir.template) -->
+
+<div style="counter-reset: section 10" class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->
+  {% include fragment-base-navtabs.html type='{{[type]}}' id='{{[id]}}' active='mindmap' lang="{{[lang]}}" %}
+
+  <a name="root"> </a>
+{% assign respath = site.data.resources[resource_].path %}
+  <h2 id="root">{{modelType}}: {{site.data.pages[respath].titlelang['{{[lang]}}'] | escape_once}} - Mind map</h2>
+
+  <p>The mind map shows the tree of the template. Hover over a name to see its web template id, AQL path and annotations. Click a circle to expand or collapse a branch, drag to move and scroll to zoom. Coded elements link to their value set, archetype roots to their logical model.</p>
+
+  <div id="webtemplate-mindmap-box" class="wtm-box">
+    <div class="wtm-toolbar">
+      <label><input type="checkbox" data-wtm-option="types"/> Types</label>
+      <label><input type="checkbox" data-wtm-option="values"/> Coded values</label>
+      <label><input type="checkbox" data-wtm-option="rm"/> RM attributes</label>
+      <button type="button" data-wtm-expand="-1">Expand all</button>
+      <button type="button" data-wtm-expand="3">Collapse</button>
+      <button type="button" id="webtemplate-mindmap-fit">Fit</button>
+      <button type="button" id="webtemplate-mindmap-fullscreen" hidden="hidden">Full screen</button>
+    </div>
+    <p id="webtemplate-mindmap-status" class="wtm-status" hidden="hidden"> </p>
+    <svg id="webtemplate-mindmap" class="wtm-svg" xmlns="http://www.w3.org/2000/svg"> </svg>
+  </div>
+
+  <div id="webtemplate-json" hidden="hidden">{% include {{[type]}}-{{[id]}}.escaped.json %}</div>
+</div>
+<script src="{{site.data.info.assets}}assets/js/vendor/d3-7.9.0.min.js"> </script>
+<script src="{{site.data.info.assets}}assets/js/vendor/markmap-view-0.18.12.js"> </script>
+<script src="{{site.data.info.assets}}assets/js/webtemplate-mindmap.js"> </script>
+{% assign includetabscripts = 'true' %}
+{% include fragment-pageend.html lang="{{[lang]}}" %}

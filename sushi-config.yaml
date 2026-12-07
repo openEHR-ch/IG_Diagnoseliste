@@ -5,17 +5,20 @@
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 id: ch.openehr.ig.ch-diagnosis
 canonical: http://openehr.ch/ig/ch-diagnosis
-url: http://openehr.ch/ch-diagnosis/ImplementationGuide/ch.openehr.ig.ch-diagnosis
+# No explicit "url": SUSHI derives it from the canonical. An explicit url that
+# did not start with the canonical caused "URL Mismatch" errors in the QA report.
 name: CH_DIAGNOSIS
 title: Swiss Diagnosis Implementation Guide
 description: Implementation Guide for Swiss Diagnosis using openEHR
 status: draft # draft | active | retired | unknown
 version: 0.1.0
-fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
+# openehr.base (the openEHR Reference Model as FHIR logical models) is a FHIR R5
+# package: with 4.0.1 the IG Publisher does not load the archetypes.
+fhirVersion: 5.0.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2026+
 releaseLabel: ci-build
 # license: CC0-1.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
-# jurisdiction: urn:iso:std:iso:3166#US "United States of America" # https://www.hl7.org/fhir/valueset-jurisdiction.html
+jurisdiction: urn:iso:std:iso:3166#CH "Switzerland"
 publisher:
   name: openEHR Switzerland
   url: http://openehr.ch
@@ -35,7 +38,9 @@ dependencies:
   openehr.base:
     id: openehr
     uri: http://openehr.org/fhir/ImplementationGuide/openehr.base
-    version: current
+    # The only published version (packages.fhir.org). "current" would take
+    # whatever the CI build of openehr.base is at the time of the build.
+    version: 0.1.0-snapshot
     reason: Used to display the OpenEHR archetypes in a FHIR IG.
 #
 # The pages property corresponds to IG.definition.page. SUSHI can
@@ -58,6 +63,26 @@ dependencies:
 #     simpleExamples.xml:
 #     complexExamples.xml:
 #
+# All pages are in English, except the use cases (German).
+pages:
+  index.md:
+    title: Home
+  modelling.md:
+    title: Modelling Principles
+  use-cases.md:
+    title: Use Cases
+    use-case1.md:
+      title: "UC1: Neues Gesundheitsproblem oder neue Diagnose dokumentieren"
+  template.md:
+    title: Template and Data Fields
+  archetypes.md:
+    title: Archetypes
+  terminology.md:
+    title: Terminology
+  open-issues.md:
+    title: Open Issues
+  downloads.md:
+    title: Downloads
 #
 # The parameters property represents IG.definition.parameter. Rather
 # than a list of code/value pairs (as in the ImplementationGuide
@@ -72,11 +97,18 @@ dependencies:
 #   excludettl: true
 #   validation: [allow-any-extensions, no-broken-links]
 #
+# No "openehr" parameter: openEHR loading is switched on by the openehr.base
+# dependency, and the parameter is reported as unknown. The openehr.fhir.template
+# sets it anyway, for its openEHR tab.
 parameters:
   excludettl: true
-  openehr: true
   path-resource:
-    - '/input/archetypes'
+    # ADL 1.4 archetypes, loaded as logical models
+    - input/archetypes
+    # web template JSON exported from Archetype Designer (rendered as a WebTemplate page).
+    # Only web templates belong here: the OPT and the source template (*.t.json)
+    # are not FHIR resources and are kept in input/images as downloads.
+    - input/templates
 
 # ╭────────────────────────────────────────────menu.xml────────────────────────────────────────────╮
 # │ The menu property will be used to generate the input/menu.xml file. The menu is represented    │
@@ -88,8 +120,14 @@ parameters:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
+  Modelling: modelling.html
   Use Cases: use-cases.html
+  Template: template.html
+  Archetypes: archetypes.html
+  Terminology: terminology.html
+  Open Issues: open-issues.html
   Artifacts: artifacts.html
+  Downloads: downloads.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
@@ -147,6 +185,13 @@ menu:
 #     description: An example Patient
 #     exampleBoolean: true
 #   Patient/bad-example: omit
+#
+# The web template in input/templates needs an explicit entry with a name,
+# otherwise it is not listed with a title on the Artifacts page.
+resources:
+  WebTemplate/dmegch.openehr.diagnosiscompact.v1:
+    name: "Template: Problem/Diagnosis (dmegch.openehr.diagnosis_compact.v1)"
+    description: Web template of the Swiss openEHR template for health problems and diagnoses, version 1.0.0
 #
 #
 # Groups can control certain aspects of the IG generation.  The IG
