@@ -17,7 +17,7 @@ The clinical name (*Problem/Diagnosis name*) is free text. Coding it, preferably
 
 Several codings are allowed, e.g. SNOMED CT plus ICD-10. Besides the code, a `TERM_MAPPING` also records how closely it matches the name (attribute `match`).
 
-Inpatient coding in Switzerland uses ICD-10-GM. Its markers for multiple coding (†, \*, !) are represented by the archetype [CLUSTER.multiple_coding_icd10gm.v1](StructureDefinition-openEHR-EHR-CLUSTER.multiple-coding-icd10gm.v1.html). It is not part of template v1.
+Inpatient coding in Switzerland uses ICD-10-GM. Its markers for multiple coding (†, \*, !) are represented by the archetype `CLUSTER.multiple_coding_icd10gm.v1`. It is not part of template v1 and not included in the guide.
 
 ### External value sets
 
@@ -62,6 +62,6 @@ The other coded data fields use local codes of the archetypes (at-codes). Each o
 | Remission status | `at0090` | In remission | In Remission | |
 {:.grid}
 
-Bindings of the data fields themselves: *Laterality* `272741003`, *Current/Past?* `410511007`, *Course label* `288524001` and *Diagnostic status* `106229004` (*Qualifier for type of diagnosis*). The process contexts (admission diagnosis, discharge diagnosis etc.) could also be coded under this concept (see [Template](template.html#optional-extensions)).
+Bindings of the data fields themselves: *Laterality* `272741003`, *Current/Past?* `410511007`, *Course label* `288524001` and *Diagnostic status* `106229004` (*Qualifier for type of diagnosis*). The process contexts (admission diagnosis, discharge diagnosis etc.) could also be coded under this concept (see [Problem/Diagnosis Template](template-diagnosis.html#optional-extensions)).
 
 The German labels come from the archetype translations in the template. They do not always match the wording of the data fields in this guide (e.g. «Vermutet» instead of «Verdacht» for *Suspected*).

@@ -1,4 +1,4 @@
-This page describes the template **`dmegch.openehr.diagnosis_compact.v1`** (version 1.0.0). The full tree with all nodes, cardinalities, data types and value lists is on the **[WebTemplate page](WebTemplate-dmegch.openehr.diagnosiscompact.v1.html)**.
+This page describes the template **`dmegch.openehr.diagnosis_compact.v1`** (version 1.0.0). The full tree with all nodes, cardinalities, data types and value lists is on the **[WebTemplate page](WebTemplate-dmegch.openehr.diagnosiscompact.v1.html)**; descriptions, comments, AQL paths and bindings of every node are under [Detailed Descriptions](WebTemplate-dmegch.openehr.diagnosiscompact.v1-definitions.html).
 
 The data fields are grouped by clinical function. The *Web template ID* column gives the ID below `problem_diagnosis/problem_diagnosis`. These IDs make up the paths of the FLAT and STRUCTURED formats. The *FHIR* column shows the mapping to the FHIR resource `Condition` as annotated in the template. Fields that the target list of data fields asks for but that are missing from the template, or differ from it, are marked ⚠ and listed under [Open Issues](open-issues.html#deviations-between-template-and-data-fields).
 
@@ -147,7 +147,7 @@ These data fields are only used if an implementation needs them. Paths are relat
 - **Diagnostic status** describes the state of the diagnostic work-up and must be clearly distinguished from *Diagnostic certainty*. Software offering both fields must prevent contradictory combinations.
 - **Resolution phase** adds the state of healing to the dates and times.
 - **Remission status** is mainly relevant for chronic or incurable conditions whose course alternates between active disease and remission, and only in some specialties.
-- **Diagnostic process context** is no longer part of template v1. Proposal: represent the process contexts with *Diagnostic status*, using the SNOMED CT binding in the archetype (`106229004` *Qualifier for type of diagnosis*). The Swiss archetype [CLUSTER.diagnostic_process_context_ch.v0](StructureDefinition-openEHR-EHR-CLUSTER.diagnostic-process-context-ch.v0.html) is still included in the guide.
+- **Diagnostic process context** is no longer part of template v1. Proposal: represent the process contexts with *Diagnostic status*, using the SNOMED CT binding in the archetype (`106229004` *Qualifier for type of diagnosis*). The Swiss archetype `CLUSTER.diagnostic_process_context_ch.v0` is no longer included in the guide.
 
 ### Other elements of the composition
 

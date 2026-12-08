@@ -73,8 +73,10 @@ pages:
     title: Use Cases
     use-case1.md:
       title: "UC1: Neues Gesundheitsproblem oder neue Diagnose dokumentieren"
-  template.md:
-    title: Template and Data Fields
+  templates.md:
+    title: Templates
+    template-diagnosis.md:
+      title: Problem/Diagnosis Template
   archetypes.md:
     title: Archetypes
   terminology.md:
@@ -122,7 +124,7 @@ menu:
   Home: index.html
   Modelling: modelling.html
   Use Cases: use-cases.html
-  Template: template.html
+  Templates: templates.html
   Archetypes: archetypes.html
   Terminology: terminology.html
   Open Issues: open-issues.html
@@ -186,11 +188,11 @@ menu:
 #     exampleBoolean: true
 #   Patient/bad-example: omit
 #
-# The web template in input/templates needs an explicit entry with a name,
-# otherwise it is not listed with a title on the Artifacts page.
+# Each web template in input/templates needs an entry with a name: it is the
+# title of the template's pages and of its row on the Templates page.
 resources:
   WebTemplate/dmegch.openehr.diagnosiscompact.v1:
-    name: "Template: Problem/Diagnosis (dmegch.openehr.diagnosis_compact.v1)"
+    name: "Problem/Diagnosis (dmegch.openehr.diagnosis_compact.v1)"
     description: Web template of the Swiss openEHR template for health problems and diagnoses, version 1.0.0
 #
 #

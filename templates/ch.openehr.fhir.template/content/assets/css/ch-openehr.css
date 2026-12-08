@@ -156,3 +156,107 @@ h1, h2, h3, h4,
   font-family: monospace;
   font-size: 0.85em;
 }
+
+/* Web template table (Content tab, includes/webtemplate-table*.html) and detailed
+   descriptions (includes/webtemplate-dict*.html) */
+.wt-table {
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+  font-size: 11px;
+  margin-bottom: 0.5em;
+}
+.wt-table th,
+.wt-table td {
+  border: 1px solid #ddd;
+  padding: 2px 6px;
+  line-height: 16px;
+  vertical-align: top;
+}
+.wt-table th {
+  background: #f4f4f4;
+  text-align: left;
+}
+.wt-table tbody tr:nth-child(even) td {
+  background: #f7f7f7;
+}
+.wt-table .wt-incontext td,
+.wt-table .wt-incontext a {
+  color: #8a8f94;
+}
+/* Tree lines, positioned per row by the include (16 px per level) */
+.wt-table td.wt-tree {
+  position: relative;
+  white-space: nowrap;
+}
+.wt-vl,
+.wt-join {
+  position: absolute;
+  top: 0;
+  border-left: 1px solid #9aa3ab;
+}
+.wt-vl {
+  bottom: 0;
+}
+.wt-vl.wt-down {
+  top: 17px;
+}
+.wt-join {
+  height: 10px;
+  width: 7px;
+  border-bottom: 1px solid #9aa3ab;
+}
+/* Type icons: filled for the classes archetypes are based on, outlined for the rest */
+.wt-icon {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 14px;
+  margin-right: 4px;
+  border: 1px solid;
+  border-radius: 3px;
+  font: bold 8px/12px Arial, Helvetica, sans-serif;
+  text-align: center;
+  vertical-align: -2px;
+  overflow: hidden;
+}
+.wt-icon::before {
+  content: attr(data-label);
+}
+.wt-icon-composition { background: #4d5b6b; border-color: #4d5b6b; color: #fff; }
+.wt-icon-section     { background: #8a96a3; border-color: #8a96a3; color: #fff; }
+.wt-icon-observation { background: #2f7fc1; border-color: #2f7fc1; color: #fff; }
+.wt-icon-evaluation  { background: #3a9a4a; border-color: #3a9a4a; color: #fff; }
+.wt-icon-instruction { background: #c4473a; border-color: #c4473a; color: #fff; }
+.wt-icon-action      { background: #d9791a; border-color: #d9791a; color: #fff; }
+.wt-icon-admin       { background: #8a6bb3; border-color: #8a6bb3; color: #fff; }
+.wt-icon-cluster     { background: var(--openehr-blue); border-color: var(--openehr-blue); color: #fff; }
+.wt-icon-element     { background: #fff; border-color: var(--openehr-blue); color: var(--openehr-blue-darker); border-style: dashed; }
+.wt-icon-structure   { background: #fff; border-color: #9aa3ab; color: #5f6b75; }
+.wt-icon-party       { background: #fff; border-color: #8a6bb3; color: #6c4f94; }
+.wt-icon-data        { background: #fff; border-color: var(--openehr-blue); color: var(--openehr-blue-darker); }
+.wt-muted {
+  color: #8a8f94;
+}
+.wt-legend {
+  font-size: 0.85em;
+  margin-bottom: 1em;
+}
+.wt-legend summary {
+  display: list-item;
+  cursor: pointer;
+  color: var(--openehr-blue-darker);
+}
+.wt-legend p {
+  margin: 0.3em 0;
+}
+.wt-legend .wt-icon {
+  margin-left: 0.6em;
+}
+.wt-dict td.wt-dict-key {
+  white-space: nowrap;
+  width: 12em;
+}
+.wt-dict table.wt-values {
+  margin-top: 4px;
+  font-size: 0.95em;
+}

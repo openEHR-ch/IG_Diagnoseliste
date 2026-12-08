@@ -1,0 +1,5 @@
+{% comment %}
+  ch.openehr.fhir.template: an RM type, linked to its class in the openEHR RM specification
+  (release 1.1.0, as in the archetypes' rm_release). Parameter: type = rmType
+  (generic types such as DV_INTERVAL<DV_DATE_TIME> link to the outer class).
+{% endcomment %}{% assign wtr_class = include.type | split: "<" | first %}{% assign wtr_probe = "|" | append: wtr_class | append: "|" %}{% if wtr_class contains "DV_" or "|CODE_PHRASE|TERMINOLOGY_ID|" contains wtr_probe %}{% assign wtr_doc = "data_types" %}{% elsif "|CLUSTER|ELEMENT|ITEM_TREE|ITEM_LIST|ITEM_SINGLE|ITEM_TABLE|ITEM_STRUCTURE|HISTORY|EVENT|POINT_EVENT|INTERVAL_EVENT|" contains wtr_probe %}{% assign wtr_doc = "data_structures" %}{% elsif "|PARTY_PROXY|PARTY_SELF|PARTY_IDENTIFIED|PARTY_RELATED|PARTICIPATION|FEEDER_AUDIT|FEEDER_AUDIT_DETAILS|LINK|AUDIT_DETAILS|ATTESTATION|" contains wtr_probe %}{% assign wtr_doc = "common" %}{% else %}{% assign wtr_doc = "ehr" %}{% endif %}<a href="https://specifications.openehr.org/releases/RM/Release-1.1.0/{{wtr_doc}}.html#_{{wtr_class | downcase}}_class">{{include.type | escape}}</a>

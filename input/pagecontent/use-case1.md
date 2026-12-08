@@ -27,7 +27,7 @@ Ein neu erfasstes Gesundheitsproblem oder eine Diagnose kann insbesondere durch 
 
 Welche Informationen erforderlich oder sinnvoll sind, hängt vom jeweiligen Gesundheitsproblem bzw. der Diagnose und vom klinischen Kontext ab. Bei der Ersterfassung müssen noch nicht alle Informationen vorliegen. Diese können im weiteren Verlauf der diagnostischen Abklärung und Versorgung ergänzt, präzisiert oder angepasst werden.
 
-Wie diese Informationen im Template abgebildet sind, beschreibt die Seite [Template and Data Fields](template.html).
+Wie diese Informationen im Template abgebildet sind, beschreibt die Seite [Problem/Diagnosis Template](template-diagnosis.html).
 
 ### Erwartetes Ergebnis
 

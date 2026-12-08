@@ -2,7 +2,7 @@ This page collects what has not yet been decided or implemented for the diagnosi
 
 ### Deviations between template and data fields
 
-The target list of data fields (see [Template and Data Fields](template.html)) and the template `dmegch.openehr.diagnosis_compact.v1` do not yet match on these points:
+The target list of data fields (see [Problem/Diagnosis Template](template-diagnosis.html)) and the template `dmegch.openehr.diagnosis_compact.v1` do not yet match on these points:
 
 | Data field | Target list | Template v1 |
 |---|---|---|
@@ -13,7 +13,7 @@ The target list of data fields (see [Template and Data Fields](template.html)) a
 | Remission status | Grades still open | Only *In remission* |
 | Diagnostic category | 0..1 | 0..\* |
 | Disorder category | Value set needed | Free text (`DV_TEXT`) |
-| Diagnostic process context | Merge into *Diagnostic status* | Not included. The archetype `diagnostic_process_context_ch.v0` is still in the guide |
+| Diagnostic process context | Merge into *Diagnostic status* | Not included. The archetype `diagnostic_process_context_ch.v0` is no longer in the guide either |
 {:.grid}
 
 In addition, some German labels in the template are not translated: the *Right and left* value of Laterality, the data field *Disorder category* and the comment in the composition context. They appear as `*… (en)`.

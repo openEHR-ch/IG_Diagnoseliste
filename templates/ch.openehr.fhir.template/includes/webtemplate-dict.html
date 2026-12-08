@@ -1,0 +1,7 @@
+{% comment %}
+  ch.openehr.fhir.template: detailed descriptions of all nodes of a web template.
+  Parameters: wt (the web template), lang.
+{% endcomment %}{% assign wtd_n = 0 %}
+<p>Each node of the template, in the order of the tree. The <i>web template path</i> is the path of the FLAT and STRUCTURED formats, without the indexes of repeating nodes; the <i>AQL path</i> is relative to the composition.</p>
+<table class="dict wt-dict">{% include webtemplate-dict-node.html node=include.wt.tree path=include.wt.tree.id lang=include.lang deflang=include.wt.defaultLanguage %}
+</table>

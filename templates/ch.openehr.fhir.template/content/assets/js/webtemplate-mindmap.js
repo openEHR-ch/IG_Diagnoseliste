@@ -102,6 +102,7 @@
 
   // The IG Publisher publishes each local value set of an archetype as
   // ValueSet-<archetype id, underscores as hyphens>.<at-code of the element>.
+  // Value set links open in a new tab, so the map keeps its state.
   function valueSetPage(archetypeId, node) {
     return "ValueSet-" + archetypeId.replace(/_/g, "-") + "." + node.nodeId + ".html";
   }
@@ -137,7 +138,7 @@
       html += ' <span class="wtm-type">' + esc(node.rmType) + "</span>";
     }
     if (codedList(node) && archetypeId && /^at\d+/.test(node.nodeId || "")) {
-      html += ' <a class="wtm-vs" href="' + esc(valueSetPage(archetypeId, node)) + '" target="_top">value set</a>';
+      html += ' <a class="wtm-vs" href="' + esc(valueSetPage(archetypeId, node)) + '" target="_blank" rel="noopener">value set</a>';
     }
     var ext = externalValueSet(node);
     if (ext) {

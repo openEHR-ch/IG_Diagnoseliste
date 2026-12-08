@@ -26,6 +26,30 @@
     <a href="{{include.type}}-{{include.id}}.html">{{site.data.stringsBase[include.lang]['NarrativeContent']}}</a>
   </li>
 {% endif %}
+{% comment %} ch.openehr.fhir.template: Detailed Descriptions and Mind map tabs on WebTemplate
+  pages (pages generated with layouts/layout-webtemplate-definitions.html and
+  layouts/layout-webtemplate-mindmap.html, see config.json).
+  The rest of this file is a copy of openehr.fhir.template#1.0.0. {% endcomment %}
+{% if include.type == 'WebTemplate' %}
+  {% if include.active == 'definitions' %}
+    <li class="active">
+      <a href="#">{{site.data.stringsBase[include.lang]['DetailedDescriptions']}}</a>
+    </li>
+  {% else %}
+    <li>
+      <a href="{{include.type}}-{{include.id}}-definitions.html">{{site.data.stringsBase[include.lang]['DetailedDescriptions']}}</a>
+    </li>
+  {% endif %}
+  {% if include.active == 'mindmap' %}
+    <li class="active">
+      <a href="#">Mind map</a>
+    </li>
+  {% else %}
+    <li>
+      <a href="{{include.type}}-{{include.id}}.mindmap.html">Mind map</a>
+    </li>
+  {% endif %}
+{% endif %}
 {% if site.data.resources[resource_].['testplan'] or site.data.resources[resource_].['testscript'] %}
   {% if include.active == 'testing' %}
     <li class="active">
@@ -70,20 +94,6 @@
     </li>
   {% endif %}
 {% endunless %}
-{% comment %} ch.openehr.fhir.template: Mind map tab on WebTemplate pages
-  (page generated with layouts/layout-webtemplate-mindmap.html, see config.json).
-  The rest of this file is a copy of openehr.fhir.template#1.0.0. {% endcomment %}
-{% if include.type == 'WebTemplate' %}
-  {% if include.active == 'mindmap' %}
-    <li class="active">
-      <a href="#">Mind map</a>
-    </li>
-  {% else %}
-    <li>
-      <a href="{{include.type}}-{{include.id}}.mindmap.html">Mind map</a>
-    </li>
-  {% endif %}
-{% endif %}
 {% if site.data.resources[resource_].['history'] %}
   {% if include.active == 'history' %}
     <li class="active">

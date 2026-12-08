@@ -1,0 +1,11 @@
+{% comment %}
+  ch.openehr.fhir.template: the tree of a web template as a table (Content tab).
+  Parameters: wt (the web template), defs (page with the detailed descriptions), lang.
+{% endcomment %}
+<p class="wt-summary">Template ID <code>{{include.wt.templateId | escape}}</code>{% if include.wt.semVer %}, version {{include.wt.semVer | escape}}{% endif %}{% if include.wt.languages %}, languages: {{include.wt.languages | join: ", " | escape}}{% endif %}. Names link to their <a href="{{include.defs}}" target="_blank" rel="noopener">detailed description</a> (in a new tab). Hover over a node ID to see its AQL path.</p>
+<table class="wt-table">
+<thead><tr><th>Name</th><th>Card.</th><th>Node ID</th><th>Type</th><th>Inputs</th></tr></thead>
+<tbody>{% include webtemplate-table-row.html node=include.wt.tree path=include.wt.tree.id lines="" root=true defs=include.defs lang=include.lang %}
+</tbody>
+</table>
+{% include webtemplate-legend.html %}

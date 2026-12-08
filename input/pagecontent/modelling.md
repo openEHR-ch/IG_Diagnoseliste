@@ -1,4 +1,4 @@
-This page describes the principles the template is modelled on. The individual data fields are described on [Template and Data Fields](template.html).
+This page describes the principles the template is modelled on. The individual data fields are described on [Problem/Diagnosis Template](template-diagnosis.html).
 
 ### Modelling principles
 
@@ -40,7 +40,7 @@ The table shows which qualifier values are typical in which phase. A dash means 
 | Date/time of resolution | – | – | – | ✓ | ✓ |
 {:.grid}
 
-¹ Template v1 only allows *Suspected* and *Confirmed*, see [Diagnostic certainty](template.html#diagnostic-and-clinical-qualifiers).
+¹ Template v1 only allows *Suspected* and *Confirmed*, see [Diagnostic certainty](template-diagnosis.html#diagnostic-and-clinical-qualifiers).
 ² *Active/Inactive?* is not part of template v1, see [Open Issues](open-issues.html#deviations-between-template-and-data-fields).
 
 Separating the health problem (its identity) from its changing qualifiers keeps the documentation consistent, traceable and maintainable over the long term.
@@ -81,7 +81,7 @@ Whether a diagnosis is principal or secondary is recorded on the health problem 
 | Document (composition) and case reference | [openEHR-EHR-COMPOSITION.report.v1](StructureDefinition-openEHR-EHR-COMPOSITION.report.v1.html), [openEHR-EHR-CLUSTER.case_identification.v0](StructureDefinition-openEHR-EHR-CLUSTER.case-identification.v0.html) |
 {:.grid}
 
-On [Template and Data Fields](template.html), the data fields are grouped by clinical function, not by the technical structure of the archetypes. This keeps them equally understandable for healthcare professionals, modellers and software developers.
+On [Problem/Diagnosis Template](template-diagnosis.html), the data fields are grouped by clinical function, not by the technical structure of the archetypes. This keeps them equally understandable for healthcare professionals, modellers and software developers.
 
 ### Out of scope
 

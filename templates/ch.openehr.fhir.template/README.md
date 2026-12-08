@@ -19,12 +19,46 @@ The parents are fetched from packages.fhir.org by the IG Publisher.
 | `content/assets/css/ch-openehr.css` | openEHR colours (orange #FF861C, blue #258BB0) and Söhne Breit for headings |
 | `content/assets/images/Openehr_ch_klein.png` | openEHR.ch logo, 1759×240 px, shown 40 px high (file name is case-sensitive on Linux builds) |
 | `content/assets/images/che.svg` | Swiss flag for the jurisdiction. The publisher writes it only to `output/assets/images`, not to `output/en/assets/images` where the pages look for it |
-| `config.json`, `layouts/layout-webtemplate-mindmap.html`, `includes/fragment-base-navtabs.html`, `content/assets/js/` | Mind map tab on WebTemplate pages (prototype, see below) |
+| `config.json` | WebTemplate pages (see below): copies `input/templates` into the Jekyll data, layouts and file names of the extra pages |
+| `layouts/layout-webtemplate.html`, `includes/webtemplate-table*.html`, `webtemplate-icon.html`, `webtemplate-inputs.html`, `webtemplate-rmtype.html`, `webtemplate-legend.html` | Content tab of WebTemplate pages: the tree of the template as a table |
+| `layouts/layout-webtemplate-definitions.html`, `includes/webtemplate-dict*.html` | Detailed Descriptions tab of WebTemplate pages |
+| `layouts/layout-webtemplate-mindmap.html`, `content/assets/js/` | Mind map tab of WebTemplate pages |
+| `includes/webtemplate-data.html` | Finds the web template of a WebTemplate resource in the Jekyll data |
+| `includes/openehr-template-list.html` | Table of all templates of the IG, for a Templates page |
+| `includes/fragment-base-navtabs.html` | Copy of the parent's tabs, plus the Detailed Descriptions and Mind map tabs |
 
 Files named `_append.<file>` are appended to the parent's `<file>`; any other
 file replaces the parent's file of the same path. `config.json` files are
 merged across the chain: objects are merged and **lists are appended** (list
-only new entries, e.g. in `extraTemplates`), so the parent's ant script still runs.
+only new entries, e.g. in `extraTemplates` and `pre-process`), so the parent's
+ant script still runs.
+
+## WebTemplate pages
+
+Every web template in `input/templates` (one `WebTemplate` resource each) gets
+three tabs. An IG can have any number of templates; nothing in the template is
+specific to one of them.
+
+| Tab | Page | Content |
+|---|---|---|
+| Content | `WebTemplate-<id>.html` | The tree as a table: name, cardinality, node ID, RM type, inputs. The icon shows the RM type (legend below the table). Inputs lists the constraints, not the data type again: coded values as `label \| label`, units, ranges, defaults, external value sets. Names link to the detailed description, in a new tab |
+| Detailed Descriptions | `WebTemplate-<id>-definitions.html` | Every node, as in the FHIR *Detailed Descriptions*: name and translations, description, comment, cardinality, RM type, archetype or node ID, AQL path, web template path, terminology bindings, values with descriptions and bindings, link to the archetype's value set, other annotations (e.g. FHIR mapping). The anchor of a node is its web template path with `.` instead of `/` |
+| Mind map | `WebTemplate-<id>.mindmap.html` | See below |
+
+The Content and Detailed Descriptions pages are rendered with Liquid from the
+**original** web template: the `pre-process` entry in `config.json` copies
+`input/templates/*.json` unchanged to `_data/webtemplates`, and
+`includes/webtemplate-data.html` finds a resource's file by its `sourceTail`. The
+copy the publisher keeps of the web template has lost the translations and
+descriptions. If the file is not found, the Content tab falls back to the
+publisher's generated narrative.
+
+For a page that lists all templates, e.g. `input/pagecontent/templates.md`:
+
+    {% include openehr-template-list.html %}
+
+Each template needs an entry under `resources` in `sushi-config.yaml` with a
+`name`: it is the title of the template's pages and of its row in the list.
 
 ## Trust
 
@@ -43,8 +77,7 @@ which is trusted.
 
 ## Mind map (prototype)
 
-Every WebTemplate gets a **Mind map** tab next to XML/JSON/TTL, without any page in
-the IG itself:
+Every WebTemplate gets a **Mind map** tab, without any page in the IG itself:
 
 - `config.json` registers an extra page per WebTemplate (`extraTemplates` entry
   `mindmap`, `defaults.WebTemplate`), generated as `WebTemplate-<id>.mindmap.html`

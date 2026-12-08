@@ -1,8 +1,8 @@
-### Template
+### Templates
 
 | File | Description |
 |---|---|
-| [dmegch.openehr.diagnosis_compact.v1.json](https://github.com/openEHR-ch/IG_Diagnoseliste/blob/main/input/templates/dmegch.openehr.diagnosis_compact.v1.json) | **Web template** (JSON), version 1.0.0, as exported from Archetype Designer. It is the source of the [WebTemplate page](WebTemplate-dmegch.openehr.diagnosiscompact.v1.html) and of the paths on [Template and Data Fields](template.html) |
+| [dmegch.openehr.diagnosis_compact.v1.json](https://github.com/openEHR-ch/IG_Diagnoseliste/blob/main/input/templates/dmegch.openehr.diagnosis_compact.v1.json) | **Web template** (JSON), version 1.0.0, as exported from Archetype Designer. It is the source of the [WebTemplate page](WebTemplate-dmegch.openehr.diagnosiscompact.v1.html) and of the paths on [Problem/Diagnosis Template](template-diagnosis.html) |
 {:.grid}
 
 The **operational template** (OPT 1.4 XML) for version 1, which is uploaded to an openEHR CDR, is not available here yet (see [Open Issues](open-issues.html#tooling-and-known-limitations)).

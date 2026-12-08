@@ -30,12 +30,12 @@ The guide assumes basic knowledge of openEHR (archetypes, templates, Reference M
 |---|---|
 | [Modelling Principles](modelling.html) | The health problem as a persistent base unit, lifecycle, clinical qualifiers, lists as views, scope |
 | [Use Cases](use-cases.html) | Clinical workflows supported by the template (in German) |
-| [Template and Data Fields](template.html) | All data fields of the template, grouped by clinical function, with implementation notes and FHIR mapping |
+| [Templates](templates.html) | The templates of this guide, each with its tree, detailed descriptions and mind map. [Problem/Diagnosis Template](template-diagnosis.html) describes all data fields of the template, grouped by clinical function, with implementation notes and FHIR mapping |
 | [Archetypes](archetypes.html) | Archetypes used, their origin and licence |
 | [Terminology](terminology.html) | Coding of the diagnosis, value sets and SNOMED CT bindings |
 | [Open Issues](open-issues.html) | Open clinical questions, deviations and known limitations |
-| [Artifacts](artifacts.html) | Archetypes as logical models and their value sets, generated automatically. The web template has its own [page](WebTemplate-dmegch.openehr.diagnosiscompact.v1.html) |
-| [Downloads](downloads.html) | Template and archetypes as files |
+| [Artifacts](artifacts.html) | Archetypes as logical models and their value sets, generated automatically. The web templates are listed under [Templates](templates.html) |
+| [Downloads](downloads.html) | Templates and archetypes as files |
 {:.grid}
 
 ### Artefacts

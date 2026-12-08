@@ -11,16 +11,16 @@ Each archetype is published as a logical model. Its page shows the elements, the
 | [CLUSTER.anatomical_location.v1](StructureDefinition-openEHR-EHR-CLUSTER.anatomical-location.v1.html) | Anatomical location | openEHR CKM | published | CC BY-SA 4.0 | yes |
 | [CLUSTER.problem_qualifier.v2](StructureDefinition-openEHR-EHR-CLUSTER.problem-qualifier.v2.html) | Diagnostic and clinical qualifiers | openEHR CKM | published | CC BY-SA 4.0 | yes |
 | [CLUSTER.case_identification.v0](StructureDefinition-openEHR-EHR-CLUSTER.case-identification.v0.html) | Case identification | openEHR CKM | in_development | CC BY-SA 3.0 | yes |
-| [CLUSTER.multiple_coding_icd10gm.v1](StructureDefinition-openEHR-EHR-CLUSTER.multiple-coding-icd10gm.v1.html) | ICD-10-GM multiple coding (†, \*, !) | [HiGHmed CKM](https://ckm.highmed.org/ckm/) | published | CC BY-SA 3.0 | no |
-| [CLUSTER.diagnostic_process_context_ch.v0](StructureDefinition-openEHR-EHR-CLUSTER.diagnostic-process-context-ch.v0.html) | Diagnostic process context (admission, discharge, pre-/post-operative, transfer, referral) | Swiss draft | unmanaged | CC BY-SA 4.0 | no |
+| CLUSTER.multiple_coding_icd10gm.v1 | ICD-10-GM multiple coding (†, \*, !) | [HiGHmed CKM](https://ckm.highmed.org/ckm/) | published | CC BY-SA 3.0 | no |
+| CLUSTER.diagnostic_process_context_ch.v0 | Diagnostic process context (admission, discharge, pre-/post-operative, transfer, referral) | Swiss draft | unmanaged | CC BY-SA 4.0 | no |
 {:.grid}
 
-Archetype IDs are shown without the prefix `openEHR-EHR-`. The information comes from the ADL files in this guide. The licence and copyright statements in the files themselves are authoritative.
+Archetype IDs are shown without the prefix `openEHR-EHR-`. The information comes from the ADL files (for the two archetypes not included in the guide, from the ADL files they had in earlier versions of it). The licence and copyright statements in the files themselves are authoritative.
 
-The two archetypes that template v1 no longer uses stay in the guide for now, because their use has not been decided yet (see [Open Issues](open-issues.html)):
+The two archetypes that template v1 no longer uses are not included in the guide as logical models. Their use has not been decided yet (see [Open Issues](open-issues.html)):
 
 - **multiple_coding_icd10gm.v1** represents the markers of ICD-10-GM multiple coding (dagger †, asterisk \*, exclamation mark !). It comes from the HiGHmed CKM (Germany).
-- **diagnostic_process_context_ch.v0** is a Swiss draft. It assigns a diagnosis to a stage of the care process. The proposal is to represent this information with *Diagnostic status* instead (see [Template](template.html#optional-extensions)).
+- **diagnostic_process_context_ch.v0** is a Swiss draft. It assigns a diagnosis to a stage of the care process. The proposal is to represent this information with *Diagnostic status* instead (see [Problem/Diagnosis Template](template-diagnosis.html#optional-extensions)).
 
 ### Constraints applied by the template
 
