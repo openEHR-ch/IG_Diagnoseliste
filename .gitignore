@@ -5,11 +5,3 @@ Thumbs.db
 /output
 /temp
 /template
-
-# IG Publisher helper scripts – fetch locally, don't commit
-/_build.sh
-/_build.bat
-/_genonce.*
-/_gencontinuous.*
-/_updatePublisher.*
-/.devcontainer
