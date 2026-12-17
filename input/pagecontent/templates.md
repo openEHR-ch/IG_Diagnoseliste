@@ -4,7 +4,7 @@ This guide contains the following openEHR templates. Each template has three gen
 - **Detailed Descriptions**: every node with its description, comment, AQL path, web template path, terminology bindings and value set.
 - **Mind map**: the tree as an interactive mind map.
 
-{% include openehr-template-list.html %}
+<!-- openehr-template-list.html -->
 
 ### Data fields
 
